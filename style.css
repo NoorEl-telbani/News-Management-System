@@ -1,0 +1,490 @@
+/* ===========================
+   style.css — تصميم RTL لموقع إدارية الأخبار
+   انسخ هذا الملف كـ style.css واربطه في صفحاتك
+   =========================== */
+
+/* ====== متغيرات عامة ====== */
+:root {
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --muted: #7a7f87;
+  --text: #222831;
+  --primary: #246bd8; /* لون أزرق لطيف */
+  --accent: #ff6b6b;
+  --success: #28a745;
+  --shadow: 0 6px 18px rgba(36, 107, 216, 0.08);
+  --radius: 10px;
+  --container-width: 1100px;
+  --gutter: 18px;
+  --font-sans: "Inter", "Segoe UI", "Tahoma", "Helvetica Neue", sans-serif;
+}
+
+/* ====== إعدادات عامة وريفست CSS ====== */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+html {
+  font-size: 16px;
+  direction: rtl;
+} /* مهم للغات العربية */
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* حاوية مركزيّة */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ====== رأس الصفحة و الترحيب ====== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand h1 {
+  font-size: 1.25rem;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+.header small {
+  color: var(--muted);
+}
+
+/* ====== بطاقة (Card) شاملة ====== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+/* ====== قائمة التنقّل الجانبية أو الروابط الرئيسية ====== */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nav-list a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--primary);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.nav-list a:hover {
+  background: rgba(36, 107, 216, 0.06);
+}
+
+/* ====== العناوين ====== */
+h1,
+h2,
+h3 {
+  margin: 0 0 10px 0;
+  color: var(--text);
+}
+h1 {
+  font-size: 1.5rem;
+}
+h2 {
+  font-size: 1.125rem;
+  color: #1f2937;
+}
+h3 {
+  font-size: 1rem;
+  color: #334155;
+}
+
+/* ====== النماذج (Forms) ====== */
+form {
+  margin-top: 8px;
+}
+label,
+p {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ee;
+  background: #fff;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(36, 107, 216, 0.6);
+  box-shadow: 0 4px 12px rgba(36, 107, 216, 0.06);
+}
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* File input style (حَسّن مظهر تحميل الصورة) */
+.input-file {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.input-file .file-label {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  cursor: pointer;
+  border: 1px dashed #e2e8f0;
+  font-size: 0.95rem;
+}
+input[type="file"] {
+  display: none;
+}
+
+/* ====== الأزرار ====== */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.08s;
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.04);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--primary), #134ea3);
+  color: #fff;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #e6e9ee;
+  color: var(--text);
+}
+.btn-danger {
+  background: var(--accent);
+  color: white;
+}
+
+/* روابط في الجداول / إجراءات */
+.actions a {
+  margin-left: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.actions a.edit {
+  color: var(--primary);
+}
+.actions a.delete {
+  color: var(--accent);
+}
+
+/* ====== جداول العرض ====== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.table th,
+.table td {
+  padding: 12px 14px;
+  text-align: right;
+  border-bottom: 1px solid #f1f3f5;
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+.table thead th {
+  background: #fbfdff;
+  color: #374151;
+  font-weight: 600;
+  text-align: right;
+}
+.table tbody tr:hover {
+  background: #fcfdff;
+}
+
+/* صورة داخل الجدول */
+.table img {
+  border-radius: 8px;
+  max-width: 120px;
+  height: auto;
+  display: block;
+}
+
+/* ====== بطاقات الأخبار (عرض مفصّل أو قائمة) ====== */
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.news-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 6px 20px rgba(16, 24, 40, 0.04);
+}
+.news-card .thumb {
+  min-width: 120px;
+  max-width: 160px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.news-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.news-card .meta {
+  flex: 1;
+}
+.news-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+}
+.news-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ====== رسائل الحالة / الأخطاء ====== */
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.alert.success {
+  background: rgba(40, 167, 69, 0.08);
+  color: var(--success);
+  border: 1px solid rgba(40, 167, 69, 0.12);
+}
+.alert.warn {
+  background: rgba(255, 107, 107, 0.06);
+  color: var(--accent);
+  border: 1px solid rgba(255, 107, 107, 0.08);
+}
+.small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ====== روابط العودة و footer بسيط ====== */
+.back-link {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+  color: var(--primary);
+}
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ====== أزرار الإجراءات داخل الجدول (تجميل) ====== */
+.table .actions {
+  white-space: nowrap;
+}
+.table .actions a {
+  padding: 6px 8px;
+  border-radius: 8px;
+  display: inline-block;
+}
+.table .actions a.edit {
+  background: rgba(36, 107, 216, 0.06);
+  color: var(--primary);
+}
+.table .actions a.delete {
+  background: rgba(255, 107, 107, 0.06);
+  color: var(--accent);
+}
+
+/* ====== إظهار/معاينة الصورة المختارة قبل الرفع (dock style) ====== */
+.preview {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+.preview img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eef2f7;
+}
+
+/* ====== استجابة للشاشات الصغيرة ====== */
+@media (min-width: 720px) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .news-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .header {
+    gap: 28px;
+  }
+}
+
+/* ====== طباعة بسيطة ====== */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .btn,
+  .nav-list,
+  .actions {
+    display: none !important;
+  }
+  .container {
+    padding: 0;
+  }
+}
+
+/* ====== مساعدة لتحسين الـ RTL: محاذاة ونصوص ---- */
+.text-right {
+  text-align: right;
+}
+.text-left {
+  text-align: left;
+} /* قد تحتاج في بعض العناصر */
+.d-block {
+  display: block;
+}
+.d-flex {
+  display: flex;
+}
+.mb-8 {
+  margin-bottom: 8px;
+}
+.mt-8 {
+  margin-top: 8px;
+}
+
+/* ====== تغييرات صغيرة لتناسق الحقول الافتراضية في صفحاتك الحالية ====== */
+/* زر الإرسال في النماذج */
+input[type="submit"],
+button[type="submit"] {
+  cursor: pointer;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+input[type="submit"]:hover,
+button[type="submit"]:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+/* روابط الصفحات الصغيرة */
+a {
+  color: var(--primary);
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* نحافظ على تنسيق لطيف لباقي أنواع input */
+input:not([type="file"]) {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* نخصص تنسيق منفصل لزر اختيار الصورة */
+input[type="file"] {
+  width: auto;
+  border: none;
+  background: none;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+/* ==== استرجاع ظهور زر اختيار الصورة ==== */
+input[type="file"] {
+  display: inline-block !important;
+  width: auto !important;
+  padding: 8px !important;
+  border: none !important;
+  background: #f8f9fa !important;
+  color: #333 !important;
+  cursor: pointer !important;
+  border-radius: 6px !important;
+}
+
+/* تنسيق الزر الداخلي في بعض المتصفحات (مثل Chrome) */
+input[type="file"]::file-selector-button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #0056b3;
+}
